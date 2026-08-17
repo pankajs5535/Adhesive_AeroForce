@@ -1,0 +1,62 @@
+﻿@*@model adhesive.Models.ViewModel_Adhesive*@
+
+@model adhesive.Models.Adhesive_data
+
+@{
+    ViewData["Title"] = "Insert_AdhesiveData";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+<h1>Insert_AdhesiveData</h1>
+
+<form asp-action="Insert_AdhesiveData">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    @*<div class="form-group">
+        <label asp-for="Nomenclature" class="control-label"></label>
+        <input asp-for="Nomenclature" class="form-control" />
+        <span asp-validation-for="Nomenclature" class="text-danger"></span>
+    </div>*@
+
+
+    <div class="form-group">
+        <label asp-for="Nomenclature" class="control-label"></label>
+        <select asp-for="Nomenclature" class="form-control" asp-items="@ViewBag.Adhesive_name"></select>
+        <span asp-validation-for="Nomenclature" class="text-danger"></span>
+    </div>
+
+    @*<div class="form-group">
+            <label asp-for="Nomenclature" class="control-label"></label>
+            <select asp-for="Id" class="form-control"
+                    asp-items="@(new SelectList(Model.ListOfAdhesive,"Value", "Text"))">
+            </select>
+            <span asp-validation-for="Nomenclature" class="text-danger"></span>
+        </div>*@
+
+
+
+
+    <div class="form-group">
+        <label asp-for="Batch_no" class="control-label"></label>
+        <input asp-for="Batch_no" class="form-control" />
+        <span asp-validation-for="Batch_no" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Qty_mfg" class="control-label"></label>
+        <input asp-for="Qty_mfg" class="form-control" />
+        <span asp-validation-for="Qty_mfg" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Mfg_on" class="control-label"></label>
+        <input asp-for="Mfg_on" class="form-control" id="datepicker"  />
+        <span asp-validation-for="Mfg_on" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Storecredited_on" class="control-label"></label>
+        <input asp-for="Storecredited_on" class="form-control" id="datepickers" />
+        <span asp-validation-for="Storecredited_on" class="text-danger"></span>
+    </div>
+    <div class="card-footer text-center">
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <a href="#" class=" btn btn-danger" onclick="parent.$.colorbox.close()">Close</a>
+    </div>
+</form>

@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>_AdminMasterLayout</title>
+
+    <!-- Font Awesome Icons -->
+    @*<link href="~/ActDev/fontawesome-free-5.15.1-web/css/all.css" rel="stylesheet" />
+        <link href="~/ActDev/fontawesome-free-5.15.1-web/css/brands.css" rel="stylesheet" />
+        <link href="~/ActDev/fontawesome-free-5.15.1-web/css/fontawesome.css" rel="stylesheet" />*@
+    <link href="~/ActDev/fontawesome-free-5.15.1-web/css/fontawesome.min.css" rel="stylesheet" />
+    @*<link rel="stylesheet" href="~/adminlte/plugins/font-awesome/css/font-awesome.min.css">*@
+    @*<link href="~/ActDev/fontawesome-free-5.15.1-web/css/regular.css" rel="stylesheet" />
+        <link href="~/ActDev/fontawesome-free-5.15.1-web/css/solid.css" rel="stylesheet" />*@
+
+
+
+    <!-- Theme style -->
+    @*<link href="~/ActDev/AdminLTE/dist/css/adminlte.css" rel="stylesheet" />*@
+    <link href="~/ActDev/AdminLTE/dist/css/adminlte.min.css" rel="stylesheet" />
+    @*<link rel="stylesheet" href="~/adminlte/dist/css/adminlte.min.css" />*@
+
+
+    <!-- DataTables -->
+    <link href="~/ActDev/AdminLTE/plugins/datatables-bs4/css/dataTables.bootstrap4.css" rel="stylesheet" />
+    @*<link href="~/ActDev/AdminLTE/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" />*@
+    @*<link rel="stylesheet" href="~/adminlte/plugins/datatables/dataTables.bootstrap4.css">*@
+
+    <!-- Colorbox -->
+    <link href="~/ActDev/colorbox-master/example1/colorbox.css" rel="stylesheet" />
+
+
+    @*<link rel="stylesheet" href="~/colorbox-master/example1/colorbox.css" />*@
+
+
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+
+
+
+    @* datepicker Starts https://jqueryui.com/datepicker/*@
+    @*<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="/resources/demos/style.css">*@
+
+    <link href="~/ActDev/Datepicker/jquery-ui-1.12.1/jquery-ui-1.12.1/jquery-ui.css" rel="stylesheet" />
+    <link href="~/ActDev/Datepicker/themes_jqueryui.com_style.css" rel="stylesheet" />
+
+
+
+    @* datepicker Ends  https://jqueryui.com/datepicker/*@
+
+
+
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+    <div class="wrapper">
+        <!-- Content Wrapper. Contains page content -->
+        <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title">@ViewBag.title</h3>
+            </div>
+            @RenderBody()
+        </div>
+
+
+        <!-- Content Wrapper. Contains page content -->
+        @*<div class="content-wrapper">
+
+            </div>*@
+
+    </div>
+    <!-- ./wrapper -->
+    <!-- REQUIRED SCRIPTS -->
+    <!-- jQuery -->
+    <script src="~/ActDev/AdminLTE/plugins/jquery/jquery.js"></script>
+    <script src="~/ActDev/AdminLTE/plugins/jquery/jquery.min.js"></script>
+    @*<script src="~/adminlte/plugins/jquery/jquery.min.js"></script>*@
+
+    <!-- Bootstrap -->
+    <script src="~/ActDev/AdminLTE/plugins/bootstrap/js/bootstrap.js"></script>
+    <script src="~/ActDev/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="~/ActDev/AdminLTE/plugins/bootstrap/js/bootstrap.min.js"></script>
+    @*<script src="~/adminlte/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>*@
+
+
+    <!-- AdminLTE App -->
+    <script src="~/ActDev/AdminLTE/dist/js/adminlte.js"></script>
+    @*<script src="~/adminlte/dist/js/adminlte.js"></script>*@
+
+    <!-- OPTIONAL SCRIPTS -->
+    <script src="~/ActDev/AdminLTE/dist/js/demo.js"></script>
+    @*<script src="~/adminlte/dist/js/demo.js"></script>*@
+
+
+    <script src="~/ActDev/colorbox-master/jquery.colorbox.js"></script>
+    <script src="~/ActDev/colorbox-master/jquery.colorbox-min.js"></script>
+
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

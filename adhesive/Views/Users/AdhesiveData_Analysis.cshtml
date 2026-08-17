@@ -1,0 +1,248 @@
+﻿
+@model IEnumerable<adhesive.Models.Adhesive_data>
+
+
+@{
+    ViewData["Title"] = "AdhesiveData_Analysis";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+
+<style type="text/css">
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 20px;
+    }
+
+
+    .grid-childpurple {
+        /*background-color: red;*/
+    }
+
+    .grid-childyello {
+        /*background-color: green;*/
+    }
+</style>
+
+
+
+@*datepicker Starts https://jqueryui.com/datepicker/*@
+
+<link href="~/ActDev/Datepicker/jquery-ui-1.12.1/jquery-ui.css" rel="stylesheet" />
+<link href="~/ActDev/Datepicker/jquery-ui-1.12.1/jquery-ui.structure.css" rel="stylesheet" />
+<link href="~/ActDev/Datepicker/jquery-ui-1.12.1/jquery-ui.structure.min.css" rel="stylesheet" />
+<link href="~/ActDev/Datepicker/jquery-ui-1.12.1/jquery-ui.theme.css" rel="stylesheet" />
+<link href="~/ActDev/Datepicker/jquery-ui-1.12.1/jquery-ui.theme.min.css" rel="stylesheet" />
+
+
+<link href="~/ActDev/Datepicker/jquery-ui-1.12.1/jquery-ui-1.12.1/jquery-ui.css" rel="stylesheet" />
+<link href="~/ActDev/Datepicker/themes_jqueryui.com_style.css" rel="stylesheet" />
+
+
+
+
+
+@* datepicker Ends  https://jqueryui.com/datepicker/*@
+
+
+
+
+@using (Html.BeginForm("AdhesiveData_Analysis", "Users", FormMethod.Post))
+{
+
+    @*<input type="text" class="datepicker" name="startdate">
+
+        <input type="datetime" name="enddate" />
+
+
+
+        <select asp-items="@ViewBag.Adhesive_name" name="nom"></select>
+
+
+
+        <input type="submit" value="get recored" />*@
+
+
+
+
+
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Adhesives - Analysis By MFG Date</h1>
+                </div><!-- /.col -->
+
+                <div class="col-sm-6">
+                    <Div class="breadcrumb float-sm-right">
+                        @*<li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item active">Dashboard v1</li>*@
+
+                        @*<a asp-controller="Master" asp-action="Insert_AdhesiveData" class="btn btn-sm btn-primary pull-right iframe"><i class="fa fa-plus-circle"></i>Add New Record</a>*@
+                    </Div>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+    <div class="grid-container">
+
+
+
+        <div class="grid-childpurple">
+            <!-- Main content -->
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="unit w-2-3">
+                        <div class="hero-callout">
+                            <table id="example" class="table table-bordered table-hover dttable display">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nomenclature</th>
+                                        <th>Batch_no</th>
+                                        <th>Qty_mfg</th>
+                                        <th>Mfg_on</th>
+                                        <th>Storecredited_on</th>
+                                        @*<th></th>*@
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@item.Id</td>
+                                            <td>@item.Nomenclature</td>
+                                            <td>@item.Batch_no</td>
+                                            <td>@item.Qty_mfg</td>
+                                            <td>@item.Mfg_on</td>
+                                            <td>@item.Storecredited_on</td>
+                                            <!--<td class="text-center">-->
+                                            @*<a asp-controller="Master" asp-action="Insert_AdhesiveData" asp-route-id="@item.Id" class="iframe"><i class="fa fa-pencil-square-o"></i></a> &nbsp;*@
+                                            @*<a asp-controller="Master" asp-action="Delete_AdhesiveData" asp-route-id="@item.Id" class="iframe"><i class="text-danger fa fa-trash-o"></i></a>*@
+                                            <!--</td>-->
+                                        </tr>
+
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="grid-childyello">
+            <table id="example" class="table table-bordered table-hover dttable display">
+                <thead>
+                    <tr>
+                        <th colspan="2" style="text-align:center">Fetch Data</th>
+                        @*<th></th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <label for="DropDown" class="control-label">Select Nomenclature</label>
+                        </td>
+                        <td>
+                            @*<select asp-items="@ViewBag.Adhesive_name"></select>*@
+                            <select asp-items="@ViewBag.Adhesive_name" name="nom"></select>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>From Date</td>
+                        <td>
+                            <input type="text" class="datepicker" name="startdate">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>To Date</td>
+                        <td>
+                            <input type="text" class="datepicker" name="enddate">
+                            @*<input type="datetime" name="enddate" />*@
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td> </td>
+                        <td>
+                            @*<a asp-controller="Master" asp-action="Insert_AdhesiveData" class="btn btn-sm btn-primary pull-right iframe"><i class="fa fa-plus-circle"></i>Get Data</a>*@
+                            <input type="submit" value="get recored" />
+
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>MFG QTY Total(kg)</td>
+                        <td>
+                            @Model.Sum(I => I.Qty_mfg)
+
+                            @*<input type="text" id="datepicker" />*@
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Viewbag</td>
+                        <td>
+                            @*@ViewBag.SumTotal*@
+
+                            @ViewBag.sum
+
+                            @*<input type="text" />*@
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+
+
+        <script src="~/ActDev/Datepicker/jquery-ui-1.12.1/jquery-ui-1.12.1/jquery-ui.js"></script>
+        <script src="~/ActDev/Datepicker/jquery-ui-1.12.1/jquery-1.12.4.js"></script>
+        <script src="~/ActDev/Datepicker/jquery-ui-1.12.1/jquery-ui.js"></script>
+
+
+        @*<script>
+                $(function () {
+                    $("#datepicker").datepicker();
+                });
+            </script>*@
+
+
+        <script>
+            $(function () {
+                $(".datepicker").datepicker();
+            });
+        </script>
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+}
+
+
+
+@*datepicker Starts https://jqueryui.com/datepicker/
+
+    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>*@
+
+
+
+
+
+

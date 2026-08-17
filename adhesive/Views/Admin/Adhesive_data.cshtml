@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Adhesive_data>
+
+@{
+    ViewData["Title"] = "Adhesive_Data";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<!-- Content Header (Page header) -->
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Adhesives - Daily Status</h1>
+            </div><!-- /.col -->
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    @*<li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Dashboard v1</li>*@
+                    <a asp-controller="Master" asp-action="Insert_AdhesiveData" class="btn btn-sm btn-primary pull-right iframe"><i class="fa fa-plus-circle"></i>Add New Record</a>
+                </ol>
+            </div><!-- /.col -->
+        </div><!-- /.row -->
+    </div><!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="unit w-2-3">
+            <div class="hero-callout">
+                <table id="example" class="table table-bordered table-hover dttable display" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nomenclature</th>
+                            <th>Batch_no</th>
+                            <th>Qty_mfg</th>
+                            <th>Mfg_on</th>
+                            <th>Storecredited_on</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.Nomenclature</td>
+                                <td>@item.Batch_no</td>
+                                <td>@item.Qty_mfg</td>
+                                <td>@item.Mfg_on</td>
+                                <td>@item.Storecredited_on</td>
+                                <td class="text-center">
+                                    <a asp-controller="Master" asp-action="Insert_AdhesiveData" asp-route-id="@item.Id" class="iframe"><i class="fa fa-pencil-square-o"></i></a> &nbsp;
+                                    <a asp-controller="Master" asp-action="Delete_AdhesiveData" asp-route-id="@item.Id" class="iframe"><i class="text-danger fa fa-trash-o"></i></a>
+                                </td>
+                            </tr>
+
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+</section>

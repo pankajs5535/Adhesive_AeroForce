@@ -1,0 +1,43 @@
+﻿@model adhesive.Models.Adhesive_name_data
+
+@{
+    ViewData["Title"] = "Insert_AdhesiveNameData";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+<form role="form" asp-action="Insert_AdhesiveNameData">
+    <div class="card-body">
+
+        <div class="form-group">
+            <label asp-for="Nomenclature" class="control-label"></label>
+            <input asp-for="Nomenclature" class="form-control" />
+            <span asp-validation-for="Nomenclature" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Rate" class="control-label"></label>
+            <input asp-for="Rate" class="form-control" />
+            <span asp-validation-for="Rate" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="MyDatetime" class="control-label"></label>
+            <input asp-for="MyDatetime" class="form-control"  id="datepicker" />
+            <span asp-validation-for="MyDatetime" class="text-danger"></span>
+        </div>
+
+    </div>
+
+
+    <div class="card-footer text-center">
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <a href="#" class=" btn btn-danger" onclick="parent.$.colorbox.close()">Close</a>
+    </div>
+</form>
+
+
+
+
+<script>
+    $(function () {
+        $(".datepicker").datepicker();
+    });
+</script>
